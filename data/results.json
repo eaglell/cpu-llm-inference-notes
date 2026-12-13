@@ -1,0 +1,748 @@
+{
+  "host": {
+    "cpu": "AMD EPYC 7K62 (4 vCPU, AVX2/FMA)",
+    "ram_gb": 15,
+    "os": "Ubuntu 24.04.4 LTS (x86_64)",
+    "torch_version": "2.15.0+cpu",
+    "num_threads": 4
+  },
+  "model": {
+    "id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "total_params": 494032768,
+    "total_params_m": 494.0,
+    "dtype": "float32",
+    "weight_size_mb": 1884.6,
+    "num_layers": 24,
+    "hidden_size": 896,
+    "num_attention_heads": 14,
+    "num_kv_heads": 2,
+    "head_dim": 64,
+    "intermediate_size": 4864,
+    "vocab_size": 151936,
+    "max_position_embeddings": 32768,
+    "rms_norm_eps": 1e-06,
+    "rope_theta": 1000000.0,
+    "load_time_s": 2.23
+  },
+  "tokenization": {
+    "prompt": "大模型推理的本质是",
+    "seq_len": 5,
+    "token_ids": [
+      26288,
+      104949,
+      113272,
+      110907,
+      20412
+    ],
+    "tokens": [
+      "大",
+      "模型",
+      "推理",
+      "的本质",
+      "是"
+    ]
+  },
+  "embedding": {
+    "weight_shape": [
+      151936,
+      896
+    ],
+    "output_shape": [
+      1,
+      5,
+      896
+    ],
+    "weight_mb_fp32": 519.3,
+    "lookup_ms": 6.064,
+    "samples": [
+      {
+        "pos": 0,
+        "token": "大",
+        "token_id": 26288,
+        "first6": [
+          -0.0081,
+          0.0041,
+          0.026,
+          0.0012,
+          0.0142,
+          -0.0173
+        ],
+        "l2_norm": 0.4938,
+        "mean": 4e-05,
+        "std": 0.0165
+      },
+      {
+        "pos": 1,
+        "token": "模型",
+        "token_id": 104949,
+        "first6": [
+          -0.0162,
+          -0.0161,
+          -0.009,
+          -0.0315,
+          0.0121,
+          -0.0212
+        ],
+        "l2_norm": 0.5082,
+        "mean": -0.00033,
+        "std": 0.017
+      },
+      {
+        "pos": 2,
+        "token": "推理",
+        "token_id": 113272,
+        "first6": [
+          0.0137,
+          0.0104,
+          -0.0234,
+          -0.0371,
+          0.0349,
+          -0.0378
+        ],
+        "l2_norm": 0.471,
+        "mean": -0.00029,
+        "std": 0.0157
+      },
+      {
+        "pos": 3,
+        "token": "的本质",
+        "token_id": 110907,
+        "first6": [
+          0.0044,
+          0.0079,
+          0.016,
+          -0.0332,
+          0.0115,
+          0.0109
+        ],
+        "l2_norm": 0.4454,
+        "mean": 0.00019,
+        "std": 0.0149
+      },
+      {
+        "pos": 4,
+        "token": "是",
+        "token_id": 20412,
+        "first6": [
+          -0.0047,
+          0.022,
+          0.0084,
+          0.0086,
+          0.0052,
+          0.003
+        ],
+        "l2_norm": 0.3984,
+        "mean": 0.0003,
+        "std": 0.0133
+      }
+    ]
+  },
+  "forward_and_softmax": {
+    "prefill_ms": 248.88,
+    "logits_shape": [
+      1,
+      5,
+      151936
+    ],
+    "logits_min": -11.779,
+    "logits_max": 15.806,
+    "layer_stats": [
+      {
+        "layer": 0,
+        "shape": [
+          1,
+          5,
+          896
+        ],
+        "last_token_l2": 6.623,
+        "last_token_std": 0.2214,
+        "max_abs": 3.896
+      },
+      {
+        "layer": 1,
+        "shape": [
+          1,
+          5,
+          896
+        ],
+        "last_token_l2": 9.526,
+        "last_token_std": 0.3184,
+        "max_abs": 6.094
+      },
+      {
+        "layer": 2,
+        "shape": [
+          1,
+          5,
+          896
+        ],
+        "last_token_l2": 8.778,
+        "last_token_std": 0.2934,
+        "max_abs": 4.042
+      },
+      {
+        "layer": 3,
+        "shape": [
+          1,
+          5,
+          896
+        ],
+        "last_token_l2": 10.192,
+        "last_token_std": 0.3407,
+        "max_abs": 5.541
+      },
+      {
+        "layer": 4,
+        "shape": [
+          1,
+          5,
+          896
+        ],
+        "last_token_l2": 11.699,
+        "last_token_std": 0.3909,
+        "max_abs": 6.861
+      },
+      {
+        "layer": 5,
+        "shape": [
+          1,
+          5,
+          896
+        ],
+        "last_token_l2": 12.808,
+        "last_token_std": 0.4281,
+        "max_abs": 7.079
+      },
+      {
+        "layer": 6,
+        "shape": [
+          1,
+          5,
+          896
+        ],
+        "last_token_l2": 13.612,
+        "last_token_std": 0.4549,
+        "max_abs": 7.789
+      },
+      {
+        "layer": 7,
+        "shape": [
+          1,
+          5,
+          896
+        ],
+        "last_token_l2": 13.354,
+        "last_token_std": 0.4463,
+        "max_abs": 7.123
+      },
+      {
+        "layer": 8,
+        "shape": [
+          1,
+          5,
+          896
+        ],
+        "last_token_l2": 14.415,
+        "last_token_std": 0.4817,
+        "max_abs": 7.767
+      },
+      {
+        "layer": 9,
+        "shape": [
+          1,
+          5,
+          896
+        ],
+        "last_token_l2": 14.255,
+        "last_token_std": 0.4764,
+        "max_abs": 7.986
+      },
+      {
+        "layer": 10,
+        "shape": [
+          1,
+          5,
+          896
+        ],
+        "last_token_l2": 15.775,
+        "last_token_std": 0.5272,
+        "max_abs": 9.453
+      },
+      {
+        "layer": 11,
+        "shape": [
+          1,
+          5,
+          896
+        ],
+        "last_token_l2": 14.503,
+        "last_token_std": 0.4847,
+        "max_abs": 7.665
+      },
+      {
+        "layer": 12,
+        "shape": [
+          1,
+          5,
+          896
+        ],
+        "last_token_l2": 16.367,
+        "last_token_std": 0.547,
+        "max_abs": 9.515
+      },
+      {
+        "layer": 13,
+        "shape": [
+          1,
+          5,
+          896
+        ],
+        "last_token_l2": 17.307,
+        "last_token_std": 0.5784,
+        "max_abs": 10.397
+      },
+      {
+        "layer": 14,
+        "shape": [
+          1,
+          5,
+          896
+        ],
+        "last_token_l2": 19.684,
+        "last_token_std": 0.6578,
+        "max_abs": 12.362
+      },
+      {
+        "layer": 15,
+        "shape": [
+          1,
+          5,
+          896
+        ],
+        "last_token_l2": 22.683,
+        "last_token_std": 0.7578,
+        "max_abs": 13.68
+      },
+      {
+        "layer": 16,
+        "shape": [
+          1,
+          5,
+          896
+        ],
+        "last_token_l2": 27.101,
+        "last_token_std": 0.905,
+        "max_abs": 19.156
+      },
+      {
+        "layer": 17,
+        "shape": [
+          1,
+          5,
+          896
+        ],
+        "last_token_l2": 31.979,
+        "last_token_std": 1.068,
+        "max_abs": 22.979
+      },
+      {
+        "layer": 18,
+        "shape": [
+          1,
+          5,
+          896
+        ],
+        "last_token_l2": 36.863,
+        "last_token_std": 1.2315,
+        "max_abs": 27.719
+      },
+      {
+        "layer": 19,
+        "shape": [
+          1,
+          5,
+          896
+        ],
+        "last_token_l2": 43.19,
+        "last_token_std": 1.4426,
+        "max_abs": 32.574
+      },
+      {
+        "layer": 20,
+        "shape": [
+          1,
+          5,
+          896
+        ],
+        "last_token_l2": 53.72,
+        "last_token_std": 1.7944,
+        "max_abs": 37.401
+      },
+      {
+        "layer": 21,
+        "shape": [
+          1,
+          5,
+          896
+        ],
+        "last_token_l2": 75.535,
+        "last_token_std": 2.5231,
+        "max_abs": 61.618
+      },
+      {
+        "layer": 22,
+        "shape": [
+          1,
+          5,
+          896
+        ],
+        "last_token_l2": 79.3,
+        "last_token_std": 2.6486,
+        "max_abs": 62.937
+      },
+      {
+        "layer": 23,
+        "shape": [
+          1,
+          5,
+          896
+        ],
+        "last_token_l2": 72.784,
+        "last_token_std": 2.4322,
+        "max_abs": 43.842
+      }
+    ],
+    "top10": [
+      {
+        "rank": 1,
+        "token_id": 104210,
+        "token": "基于",
+        "logit": 15.806,
+        "prob_t10": 6.69,
+        "prob_t03": 50.51,
+        "prob_t15": 1.58,
+        "cum_prob_t10": 6.69
+      },
+      {
+        "rank": 2,
+        "token_id": 44063,
+        "token": "将",
+        "logit": 15.593,
+        "prob_t10": 5.41,
+        "prob_t03": 24.82,
+        "prob_t15": 1.37,
+        "cum_prob_t10": 12.1
+      },
+      {
+        "rank": 3,
+        "token_id": 2130,
+        "token": "____",
+        "logit": 15.306,
+        "prob_t10": 4.06,
+        "prob_t03": 9.55,
+        "prob_t15": 1.13,
+        "cum_prob_t10": 16.16
+      },
+      {
+        "rank": 4,
+        "token_id": 67338,
+        "token": "通过",
+        "logit": 15.068,
+        "prob_t10": 3.2,
+        "prob_t03": 4.32,
+        "prob_t15": 0.97,
+        "cum_prob_t10": 19.35
+      },
+      {
+        "rank": 5,
+        "token_id": 9909,
+        "token": "（",
+        "logit": 14.968,
+        "prob_t10": 2.9,
+        "prob_t03": 3.1,
+        "prob_t15": 0.9,
+        "cum_prob_t10": 22.25
+      },
+      {
+        "rank": 6,
+        "token_id": 5122,
+        "token": "：",
+        "logit": 14.879,
+        "prob_t10": 2.65,
+        "prob_t03": 2.3,
+        "prob_t15": 0.85,
+        "cum_prob_t10": 24.9
+      },
+      {
+        "rank": 7,
+        "token_id": 2073,
+        "token": "“",
+        "logit": 14.806,
+        "prob_t10": 2.46,
+        "prob_t03": 1.8,
+        "prob_t15": 0.81,
+        "cum_prob_t10": 27.36
+      },
+      {
+        "rank": 8,
+        "token_id": 100152,
+        "token": "利用",
+        "logit": 14.623,
+        "prob_t10": 2.05,
+        "prob_t03": 0.98,
+        "prob_t15": 0.72,
+        "cum_prob_t10": 29.41
+      },
+      {
+        "rank": 9,
+        "token_id": 104949,
+        "token": "模型",
+        "logit": 14.461,
+        "prob_t10": 1.74,
+        "prob_t03": 0.57,
+        "prob_t15": 0.64,
+        "cum_prob_t10": 31.15
+      },
+      {
+        "rank": 10,
+        "token_id": 3837,
+        "token": "，",
+        "logit": 14.391,
+        "prob_t10": 1.62,
+        "prob_t03": 0.45,
+        "prob_t15": 0.62,
+        "cum_prob_t10": 32.78
+      }
+    ],
+    "entropy_bits": {
+      "T0.3": 2.199,
+      "T1.0": 8.298,
+      "T1.5": 11.771
+    }
+  },
+  "benchmarks": {
+    "n_gen": 24,
+    "ttft_ms": 196.2,
+    "kv_step_times_ms": [
+      154.77,
+      151.03,
+      152.72,
+      157.54,
+      147.75,
+      150.44,
+      159.37,
+      153.62,
+      150.53,
+      152.62,
+      149.29,
+      149.7,
+      152.16,
+      155.78,
+      151.8,
+      153.58,
+      149.98,
+      149.64,
+      149.73,
+      158.7,
+      149.65,
+      151.24,
+      151.21
+    ],
+    "nokv_step_times_ms": [
+      193.32,
+      195.4,
+      227.44,
+      201.54,
+      362.76,
+      220.25,
+      259.02,
+      231.8,
+      257.78,
+      247.63,
+      283.77,
+      258.18,
+      285.74,
+      280.16,
+      300.31,
+      299.01,
+      309.92,
+      318.36,
+      340.15,
+      323.04,
+      349.12,
+      354.69,
+      363.26,
+      369.77
+    ],
+    "avg_kv_ms": 152.3,
+    "avg_nokv_ms": 284.68,
+    "tps_kv_4t": 6.57,
+    "tps_nokv_4t": 3.51,
+    "total_kv_s": 3.71,
+    "total_nokv_s": 6.84,
+    "kv_speedup": 1.85,
+    "avg_1t_ms": 132.55,
+    "tps_kv_1t": 7.54,
+    "thread_speedup_4v1": 0.87,
+    "greedy_tokens": [
+      "基于",
+      "对",
+      "大量",
+      "数据",
+      "的",
+      "深度",
+      "学习",
+      "，",
+      "通过",
+      "大量的",
+      "训练",
+      "数据",
+      "，",
+      "模型",
+      "能够",
+      "学习",
+      "到",
+      "各种",
+      "各",
+      "样的",
+      "模式",
+      "和",
+      "规律",
+      "，"
+    ],
+    "greedy_text": "大模型推理的本质是基于对大量数据的深度学习，通过大量的训练数据，模型能够学习到各种各样的模式和规律，",
+    "bf16_ttft_ms": 339.91,
+    "bf16_avg_ms": 83.32,
+    "bf16_tps": 12.0
+  },
+  "hyperparameters": [
+    {
+      "name": "Greedy (贪心解码)",
+      "kwargs": {
+        "do_sample": false,
+        "max_new_tokens": 28
+      },
+      "output": "大模型推理的本质是基于对大量数据的深度学习，通过大量的训练和优化来实现。在推理过程中，模型会根据输入的数据进行分析、"
+    },
+    {
+      "name": "低温采样 (T=0.2, top_p=0.9)",
+      "kwargs": {
+        "do_sample": true,
+        "temperature": 0.2,
+        "top_p": 0.9,
+        "max_new_tokens": 28
+      },
+      "output": "大模型推理的本质是基于对大量数据的深度学习，通过分析和理解大量的文本、图像等信息，进行复杂的逻辑推理。这种推理能力在"
+    },
+    {
+      "name": "均衡采样 (T=0.8, top_k=50, top_p=0.9)",
+      "kwargs": {
+        "do_sample": true,
+        "temperature": 0.8,
+        "top_k": 50,
+        "top_p": 0.9,
+        "max_new_tokens": 28
+      },
+      "output": "大模型推理的本质是通过对话来进行推理，以逻辑的方式进行推理。()此题为判断题(对，错)。 正确  关于Fusion"
+    },
+    {
+      "name": "高温发散 (T=1.5, top_k=50)",
+      "kwargs": {
+        "do_sample": true,
+        "temperature": 1.5,
+        "top_k": 50,
+        "max_new_tokens": 28
+      },
+      "output": "大模型推理的本质是通过自然语言理解和推论的综合应用，而非简单的机器翻译或代码调用。这主要基于以下哪种理由： A."
+    },
+    {
+      "name": "重复惩罚 (T=0.8, rep_penalty=1.3)",
+      "kwargs": {
+        "do_sample": true,
+        "temperature": 0.8,
+        "top_p": 0.9,
+        "repetition_penalty": 1.3,
+        "max_new_tokens": 28
+      },
+      "output": "大模型推理的本质是通过自然语言理解和生成能够表达人类智慧的高质量文本，以帮助人们更有效地解决问题、进行信息交流和提升个人能力。"
+    }
+  ],
+  "operator_profile": {
+    "decode_steps_profiled": 5,
+    "total_self_ms": 715.47,
+    "top_ops": [
+      {
+        "op": "aten::mm",
+        "calls": 485,
+        "self_ms": 613.19,
+        "pct": 85.7
+      },
+      {
+        "op": "aten::addmm",
+        "calls": 360,
+        "self_ms": 39.15,
+        "pct": 5.47
+      },
+      {
+        "op": "aten::_scaled_dot_product_flash_attention_for_cpu",
+        "calls": 120,
+        "self_ms": 8.44,
+        "pct": 1.18
+      },
+      {
+        "op": "aten::mul",
+        "calls": 1105,
+        "self_ms": 4.33,
+        "pct": 0.6
+      },
+      {
+        "op": "aten::matmul",
+        "calls": 485,
+        "self_ms": 3.24,
+        "pct": 0.45
+      },
+      {
+        "op": "aten::cat",
+        "calls": 485,
+        "self_ms": 3.14,
+        "pct": 0.44
+      },
+      {
+        "op": "aten::linear",
+        "calls": 845,
+        "self_ms": 2.98,
+        "pct": 0.42
+      },
+      {
+        "op": "aten::add",
+        "calls": 730,
+        "self_ms": 2.8,
+        "pct": 0.39
+      },
+      {
+        "op": "aten::transpose",
+        "calls": 2045,
+        "self_ms": 2.63,
+        "pct": 0.37
+      },
+      {
+        "op": "aten::as_strided",
+        "calls": 3630,
+        "self_ms": 2.63,
+        "pct": 0.37
+      },
+      {
+        "op": "aten::view",
+        "calls": 1455,
+        "self_ms": 2.26,
+        "pct": 0.32
+      },
+      {
+        "op": "aten::t",
+        "calls": 845,
+        "self_ms": 2.01,
+        "pct": 0.28
+      }
+    ]
+  }
+}

@@ -2,7 +2,7 @@
 
 没有 GPU，在一台 4 vCPU / 15 GB 内存的 x86 云主机上用 PyTorch CPU 版跑 **Qwen2.5-0.5B-Instruct**，把"生成一个 Token"的全过程走一遍：分词 → Embedding → 24 层前向传播 → LM Head → Softmax → 采样。再实测它慢在哪、内存花在哪，最后延伸到训练为什么吃内存、多卡训练为什么需要集合通信。
 
-> 本仓库是方法总结和实测截图，不含脚本和数据集。文中所有数字都来自真实运行；不同批次之间会有 ±5% ~ 10% 的抖动。
+> 文中所有数字都来自真实运行（原始数据在 `data/`，脚本在 `scripts/`）；不同批次之间会有 ±5% ~ 10% 的抖动。
 
 ## 0. 结论速览
 
@@ -178,7 +178,7 @@ MLP 的三个投影占 54%，LM Head 22%，注意力的四个投影 10%，而真
 
 ## 7. 分享材料
 
-以上内容整理成了 18 页的 30 分钟分享，数据与本文一致：
+以上内容整理成了 18 页的 30 分钟分享（每页带演讲者备注），数据与本文一致。文件在 `slides/`：[PPTX](slides/LLM_CPU_Inference_30min_Share.pptx) · [PDF 预览版](slides/LLM_CPU_Inference_30min_Share.pdf)
 
 | | |
 |---|---|
@@ -186,7 +186,22 @@ MLP 的三个投影占 54%，LM Head 22%，注意力的四个投影 10%，而真
 | ![算子拆分](images/slide-13.png) | ![CPU 性能瓶颈](images/slide-14.png) |
 | ![训练内存账本](images/slide-15.png) | ![切分与集合通信](images/slide-16.png) |
 
-## 8. 测量方法备忘
+## 8. 仓库内容
+
+| 路径 | 内容 |
+|---|---|
+| `slides/LLM_CPU_Inference_30min_Share.pptx` | 30 分钟分享的 PPT（18 页，含演讲者备注）；同名 PDF 便于直接预览 |
+| `scripts/min_example.py` | 第 2 节的最小推理例子 |
+| `scripts/trace_cpu_inference.py` | 第 3 节的逐步追踪，以及 KV Cache、线程、超参数、算子画像的测量 |
+| `scripts/bench_more.py` | 线程 / 精度 / INT8 交错测量、按模块拆分耗时、推理内存、带宽与峰值算力 |
+| `scripts/bench_training.py`、`scripts/bench_mem2.py` | 训练内存：为反向保留的激活值统计、梯度检查点对比 |
+| `scripts/train_mem_print.py` | 第 5.2 节：真实训练一步的内存占用 |
+| `scripts/build_ppt.py` | 读取 `data/` 里的结果，重新生成图表和 PPT |
+| `data/results.json`、`data/results_more.json` | 原始测量数据 |
+
+脚本默认把结果读写到 `~/cpu-llm-demo/` 下（见各脚本开头的路径变量），建议按 `trace_cpu_inference.py` → `bench_more.py` → `bench_training.py` → `bench_mem2.py` → `build_ppt.py` 的顺序运行。`build_ppt.py` 需要 `matplotlib`、`python-pptx` 和 Noto Sans CJK 字体。
+
+## 9. 测量方法备忘
 
 - **计时**：多种配置交错轮换测量，取中位数，避免机器状态漂移；每次先预热几步。
 - **进程内存**：读 `/proc/self/status` 的 `VmRSS`；向 `/proc/self/clear_refs` 写 `5` 可重置峰值 `VmHWM`，从而分段测峰值。
