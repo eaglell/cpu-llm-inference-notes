@@ -178,19 +178,19 @@ MLP 的三个投影占 54%，LM Head 22%，注意力的四个投影 10%，而真
 
 ## 7. 分享材料
 
-以上内容整理成了 18 页的 30 分钟分享（每页带演讲者备注），数据与本文一致。文件在 `slides/`：[PPTX](slides/LLM_CPU_Inference_30min_Share.pptx) · [PDF 预览版](slides/LLM_CPU_Inference_30min_Share.pdf)
+以上内容整理成了 12 页的分享（每页带演讲者备注）：第 1 页 AI 全栈地图（硬件 / 网络 / 集合通信 / 算子库 / 编译器 / 框架 / 引擎 / 应用，标出本实验用到哪几层），第 2 页实验总览，第 3 ~ 9 页沿推理过程逐页展开（分词 → Embedding → 前向传播上/下 → LM Head → Softmax → 采样与循环），第 10 页性能瓶颈，第 11 页延伸到训练内存与集合通信，第 12 页复现与一键部署。数据与本文一致。文件在 `slides/`：[PPTX](slides/LLM_CPU_Inference_30min_Share.pptx) · [PDF 预览版](slides/LLM_CPU_Inference_30min_Share.pdf)
 
 | | |
 |---|---|
-| ![全链路总览](images/slide-03.png) | ![推理内存账本](images/slide-09.png) |
-| ![算子拆分](images/slide-13.png) | ![CPU 性能瓶颈](images/slide-14.png) |
-| ![训练内存账本](images/slide-15.png) | ![切分与集合通信](images/slide-16.png) |
+| ![AI 全栈地图](images/slide-01.png) | ![实验总览](images/slide-02.png) |
+| ![注意力与 KV Cache](images/slide-05.png) | ![Softmax](images/slide-08.png) |
+| ![为什么慢](images/slide-10.png) | ![延伸：训练内存与集合通信](images/slide-11.png) |
 
 ## 8. 仓库内容
 
 | 路径 | 内容 |
 |---|---|
-| `slides/LLM_CPU_Inference_30min_Share.pptx` | 30 分钟分享的 PPT（18 页，含演讲者备注）；同名 PDF 便于直接预览 |
+| `slides/LLM_CPU_Inference_30min_Share.pptx` | 分享用 PPT（12 页，含演讲者备注）；同名 PDF 便于直接预览 |
 | `scripts/min_example.py` | 第 2 节的最小推理例子 |
 | `scripts/trace_cpu_inference.py` | 第 3 节的逐步追踪，以及 KV Cache、线程、超参数、算子画像的测量 |
 | `scripts/bench_more.py` | 线程 / 精度 / INT8 交错测量、按模块拆分耗时、推理内存、带宽与峰值算力 |
