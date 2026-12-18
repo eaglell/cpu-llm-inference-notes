@@ -28,6 +28,8 @@ pip install torch --index-url https://download.pytorch.org/whl/cpu   # CPU 版
 pip install transformers
 ```
 
+以上步骤也可以用 `scripts/deploy.sh` 一键完成（自动建 venv、装依赖、写入并运行最小示例；国内默认走 hf-mirror 下载模型）。
+
 模型在 [Hugging Face](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct) 上（约 1 GB）；国内可用环境变量 `HF_ENDPOINT=https://hf-mirror.com`。
 
 ## 2. 最小推理例子（20 行）
@@ -186,6 +188,15 @@ MLP 的三个投影占 54%，LM Head 22%，注意力的四个投影 10%，而真
 | ![注意力与 KV Cache](images/slide-05.png) | ![Softmax](images/slide-08.png) |
 | ![为什么慢](images/slide-10.png) | ![延伸：训练内存与集合通信](images/slide-11.png) |
 
+### 另一版：AI 基础设施分享（AI Native 视角，15 页）
+
+面向「AI 应用背后的东西」的 30 分钟分享：第 2 页是一张 AI 系统全栈架构图（硬件 / 网络 / 集合通信 / 算子库 / 编译器 / 框架 / 推理引擎 / 应用，共 8 层），随后自下而上逐层展开，第 11 页用一个请求的完整链路串起全栈，最后回到本实验——用纯 CPU 推理的实测数字逐层验证前文知识，收尾附一键部署。文件在 `slides/`：[PPTX](slides/AI_Infra_Stack_30min_Share.pptx) · [PDF 预览版](slides/AI_Infra_Stack_30min_Share.pdf)
+
+| | |
+|---|---|
+| ![AI 系统全栈架构图](images/infra-slide-02.png) | ![一个请求的完整链路](images/infra-slide-11.png) |
+| ![用全栈知识预判实测数字](images/infra-slide-13.png) | ![总结与一键部署](images/infra-slide-15.png) |
+
 ## 8. 仓库内容
 
 | 路径 | 内容 |
@@ -196,7 +207,9 @@ MLP 的三个投影占 54%，LM Head 22%，注意力的四个投影 10%，而真
 | `scripts/bench_more.py` | 线程 / 精度 / INT8 交错测量、按模块拆分耗时、推理内存、带宽与峰值算力 |
 | `scripts/bench_training.py`、`scripts/bench_mem2.py` | 训练内存：为反向保留的激活值统计、梯度检查点对比 |
 | `scripts/train_mem_print.py` | 第 5.2 节：真实训练一步的内存占用 |
-| `scripts/build_ppt.py` | 读取 `data/` 里的结果，重新生成图表和 PPT |
+| `scripts/build_ppt.py` | 读取 `data/` 里的结果，重新生成图表和 CPU 主线分享 PPT |
+| `scripts/build_infra_ppt.py` | 生成「AI 基础设施」15 页分享 PPT（复用 `charts/` 图表） |
+| `scripts/deploy.sh` | 一键部署：新环境自动建 venv、装依赖、跑通最小推理示例 |
 | `data/results.json`、`data/results_more.json` | 原始测量数据 |
 
 脚本默认把结果读写到 `~/cpu-llm-demo/` 下（见各脚本开头的路径变量），建议按 `trace_cpu_inference.py` → `bench_more.py` → `bench_training.py` → `bench_mem2.py` → `build_ppt.py` 的顺序运行。`build_ppt.py` 需要 `matplotlib`、`python-pptx` 和 Noto Sans CJK 字体。

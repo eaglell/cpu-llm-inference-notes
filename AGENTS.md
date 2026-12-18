@@ -8,7 +8,7 @@
 
 - 用 PyTorch CPU 版在远程开发机上运行 Qwen2.5-0.5B-Instruct，拆解生成一个 Token 的全过程（分词 → Embedding → 前向传播 → LM Head → Softmax → 采样）。
 - 实测性能瓶颈（内存带宽、Prefill 与 Decode 的差异、KV Cache、量化）、推理与训练的内存占用，并延伸到多卡训练为什么需要集合通信。
-- 产出物：`README.md`（主文档）、`slides/`（12 页分享 PPT，每页带演讲者备注：全栈地图 → 实验总览 → 推理过程逐页展开 → 性能瓶颈 → 训练内存与集合通信 → 一键部署）、`images/`（终端截图、图表、PPT 页面截图）。
+- 产出物：`README.md`（主文档）、`scripts/deploy.sh`（一键部署）、`slides/` 两套分享 PPT（12 页 CPU 推理主线版 + 15 页「AI 应用背后的基础设施」版，均含演讲者备注，后者以本实验收尾）、`images/`（终端截图、图表、PPT 页面截图）。
 
 ## 仓库结构与生成链路
 
@@ -20,7 +20,8 @@
 | 同上，`training` 键 | 真实训练一步的内存 | `scripts/bench_training.py` |
 | 同上，`mem2` 键 | 激活值统计、梯度检查点对比 | `scripts/bench_mem2.py` |
 | `charts/`（仓库内未保存，产物在开发机） | 所有图表 PNG | `scripts/build_ppt.py` |
-| `slides/*.pptx` | PPT | `scripts/build_ppt.py` |
+| `slides/*.pptx` | 两套 PPT：`LLM_CPU_Inference_30min_Share`（12 页主线版）、`AI_Infra_Stack_30min_Share`（15 页基础设施版） | `scripts/build_ppt.py`、`scripts/build_infra_ppt.py`（复用 charts/） |
+| `scripts/deploy.sh` | 一键部署：新环境建 venv、装依赖、跑通最小推理示例 | 手写（已在全新云主机端到端验证） |
 | `images/chart-*.png` | README 用到的图表，从 `charts/` 里挑出来改名 | 手工复制 |
 | `images/slide-XX.png` | PPT 页面截图 | LibreOffice 转 PDF，再用 `pdftoppm` 出图 |
 | `images/0X-terminal-*.png` | 终端输出截图 | 开发机上把真实运行日志渲染成终端样式图片 |
